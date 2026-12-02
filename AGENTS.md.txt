@@ -1,0 +1,12 @@
+# 專案開發規範 (C# WinForms 2D 俯視角殭屍射擊遊戲)
+
+## 核心技術限制（務必遵守）
+1. **純畫布渲染**：所有遊戲物件（玩家、殭屍、Boss、子彈、掉落物、小刀揮砍特效、HUD 血條與三格背包）一律在 `Form1` 的 `OnPaint` 中使用 `System.Drawing.Graphics` 繪製。
+2. **禁止動態建立控制項**：絕對不要使用 `PictureBox`、`Panel` 或 `Label` 來代表移動中的遊戲角色或子彈，避免畫面閃爍與效能低落。
+3. **防閃爍與高 DPI**：`Form1` 建構子必須設定 `this.DoubleBuffered = true;` 並開啟 `ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer`。
+4. **商店介面**：只有「暫停升級商店」可以使用 WinForms 原生 `Panel` 與 `Button`，開啟時必須暫停遊戲 `Timer`，關閉時需將焦點還給主視窗（`this.Focus()`）確保 WASD 鍵盤監聽正常。
+
+## 程式碼架構與驗證
+- 遊戲規格與數值請以同目錄下的 `SPEC.md` 為準。
+- 請將資料模型與邏輯拆分為獨立類別（放在 `Models/` 資料夾，如 `Player.cs`、`Weapon.cs`、`Zombie.cs`、`Bullet.cs`、`DropItem.cs`），避免把全部邏輯塞進 `Form1.cs`。
+- 每次修改程式碼後，主動執行 `dotnet build` 驗證沒有編譯錯誤。
